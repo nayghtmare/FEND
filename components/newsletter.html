@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FORM - Newsletter FEND</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/style.css">
+  <link rel="stylesheet" media="(min-width: 769px) and (max-width: 1024px)" href="styles/mobile/1024px.css">
+  <link rel="stylesheet" media="(min-width: 481px) and (max-width: 768px)" href="styles/mobile/768px.css">
+  <link rel="stylesheet" media="(max-width: 480px)" href="styles/mobile/480px.css">
+  <style>
+    /* screen reader */
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+    /* teclado */
+    .sr-only:focus {
+      position: static;
+      width: auto;
+      height: auto;
+      margin: 0;
+      clip: auto;
+      background: #fff;
+      color: #000;
+      padding: 0.5em;
+      border: 2px solid #007bff;
+      z-index: 1000;
+    }
+  </style>
+</head>
+
+<body>
+<section class="tm-newsletter" data-newsletter>
+  <div class="tm-newsletter__inner">
+    <h2 class="tm-header-slogan">
+      Cadastre-se e receba as novidades <span>FEND!</span>
+    </h2>
+    <form class="tm-newsletter__form" action="#" method="post">
+      <div class="tm-field">
+        <label class="tm-label" for="tm-name">Nome</label>
+        <input class="tm-input" id="tm-name" name="name" type="text" placeholder="Digite seu nome" required>
+      </div>
+      <div class="tm-field">
+        <label class="tm-label" for="tm-email">E-mail</label>
+        <input class="tm-input" id="tm-email" name="email" type="email" placeholder="seu@email.com" required>
+      </div>
+      <button class="tm-btn" type="submit">CADASTRAR</button>
+      <label class="tm-consent">
+        <input class="tm-check" type="checkbox" name="consent" required>
+        <span>
+          Ao se cadastrar, você concorda com nossos
+          <a href="termos.html" class="tm-link">Termos de uso</a>
+          e
+          <a href="privacidade.html" class="tm-link">Políticas de privacidade</a>
+        </span>
+      </label>
+    </form>
+  </div>
+</section>
+
+</body>
+</html>

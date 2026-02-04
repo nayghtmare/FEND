@@ -1,0 +1,45 @@
+eu consigo colocar o código abaixo em um js separado?
+
+ <!-- SCRIPTS COMPLETOS -->
+<script type="module">
+    import { initHeader } from './js/header.js';
+    import { initCards } from './js/cards.js';
+    import { initLancamentos } from './js/lancamentos.js';
+    import { initInfo } from './js/info.js';
+    import { initNewsletter } from './js/newsletter.js';
+    import { initFooter } from './js/footer.js';
+    import { initTituloAutomatico } from './js/tituloAutomatico.js';
+    import { initSliderInstitucional } from './js/sliderInstitucional.js';
+    import { initHeroSlider } from './js/heroSlider.js';
+
+
+    document.addEventListener('DOMContentLoaded', async () => {
+        try {
+            console.log('🚀 Iniciando carregamento...');
+            
+            // 1. Header
+            await initHeader('#header-container');
+            
+            // 2. Conteúdo
+            await initCards('.tm-cards');
+            await initLancamentos('.tm-carousel-container');
+            await initInfo('.tm-infos-gerais');
+            await initNewsletter('.tm-newsletter');
+            await initSliderInstitucional('#tm-slider');
+            await initHeroSlider();
+            await initTituloAutomatico();
+            await initFooter('#footer-container');
+            
+            // Foco
+            document.getElementById('main-content')?.focus();
+            
+            console.log('✅ TODOS módulos carregados!');
+            
+        } catch (error) {
+            console.error('❌ Erro:', error);
+        }
+    });
+</script>
+
+
+<script type="module" src="js/main.js"></script>

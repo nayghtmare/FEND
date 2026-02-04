@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SCRIPTS - FEND Global</title>
+</head>
+<body>
+<a href="#conteudo-principal" class="sr-only">Ir para conteúdo principal</a>
+    <h1 class="sr-only">pagina</h1>
+  <!-- scripts.html - Todos os scripts centralizados -->
+  
+  <!-- 1. Menu sanduíche mobile -->
+  <script src="js/menu.js"></script>
+
+  <!-- 2. Slider Universal (protegido contra erros) -->
+  <script>
+    (function() {
+      function initSlider() {
+        const slides = document.querySelectorAll('.tm-slide');
+        if (!slides.length) return;
+        
+        const dotsContainer = document.querySelector('.tm-slider-dots');
+        const prevBtn = document.querySelector('.tm-prev');
+        const nextBtn = document.querySelector('.tm-next');
+        const slider = document.getElementById('tm-slider');
+
+        let current = 0;
+        let timer;
+
+        if (dotsContainer) {
+          // Gera dots
+          slides.forEach((_, i) => {
+            const dot = document.createElement('button');
+            dot.setAttribute('aria-label', `Banner ${i + 1}`);
+            dot.dataset.slide = i;
+            if (i === 0) dot.classList.add('active');
+            dotsContainer.appendChild(dot);
+          });
+
+          const dots = dotsContainer.querySelectorAll('button');
+          
+          function showSlide(index) {
+            current = (index + slides.length) % slides.length;
+            slides.forEach((slide, i) => {
+            slide.className = i === current ? 'tm-slide active' : 'tm-slide';
+            });            dots.forEach((dot, i) => dot.className = i === current ? 'active' : '');
+          }
+
+          function nextSlide() { showSlide(current + 1); }
+          function prevSlide() { showSlide(current - 1); }
+
+          function startAuto() { 
+            if (timer) clearInterval(timer); 
+            timer = setInterval(nextSlide, 5000); 
+          }
+          function stopAuto() { 
+            if (timer) clearInterval(timer); 
+          }
+
+          // Event listeners seguros
+          nextBtn?.addEventListener('click', () => { nextSlide(); startAuto(); });
+          prevBtn?.addEventListener('click', () => { prevSlide(); startAuto(); });
+          dotsContainer.addEventListener('click', (e) => {
+            if (e.target.tagName === 'BUTTON') {
+              showSlide(parseInt(e.target.dataset.slide));
+              startAuto();
+            }
+          });
+          slider?.addEventListener('mouseenter', stopAuto);
+          slider?.addEventListener('mouseleave', startAuto);
+
+          showSlide(0);
+          startAuto();
+        }
+      }
+
+      // Executa quando DOM estiver pronto
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initSlider);
+      } else {
+        initSlider();
+      }
+    })();
+  </script>
+
+  <!-- 3. Componentes Dinâmicos (Header, Footer, Info, Newsletter) -->
+  <script>
+    function loadComponents() {
+      // Header
+      const headerContainer = document.getElementById('header-container');
+      if (headerContainer) {
+        fetch('header.html')
+          .then(r => r.text())
+          .then(d => headerContainer.innerHTML = d)
+          .catch(e => console.error('Header:', e));
+      }
+
+      // Footer
+      const footerContainer = document.getElementById('footer-container');
+      if (footerContainer) {
+        fetch('footer.html')
+          .then(r => r.text())
+          .then(d => footerContainer.innerHTML = d)
+          .catch(e => console.error('Footer:', e));
+      }
+
+      // Info (só carrega se não existir .tm-infos-gerais)
+      const infoContainer = document.getElementById('info-container');
+      if (infoContainer && !document.querySelector('.tm-infos-gerais')) {
+        fetch('info.html')
+          .then(r => r.text())
+          .then(html => infoContainer.innerHTML = html)
+          .catch(e => console.error('Info:', e));
+      }
+
+      // Newsletter
+      const newsletterContainer = document.getElementById('newsletter-container');
+      if (newsletterContainer) {
+        fetch('form.html')
+          .then(r => r.text())
+          .then(html => newsletterContainer.innerHTML = html)
+          .catch(e => console.error('Newsletter:', e));
+      }
+    }
+
+    // Executa quando DOM estiver pronto
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', loadComponents);
+    } else {
+      loadComponents();
+    }
+  </script>
+
+  
+
+</body>
+</html>

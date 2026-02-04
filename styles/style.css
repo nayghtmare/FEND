@@ -1,0 +1,2807 @@
+/* Full screen */
+
+/* CÓDIGO DAS CORES SEGUNDO IDENTIDADE VISUAL FEND */
+:root {
+  --tm-primary: #b8bec2;          /* laranja principal */
+  --tm-primary-hover: #393b3c;    /* laranja hover */
+  --tm-gray-dark: #353839;        /* cinza escuro padrão */
+  --tm-gray-secondary: #272726;   /* cinza secundário */
+  --tm-gray-hover: #393b3c;       /* cinza hover */
+  --tm-gray-light: #EEEEEE;       /* cinza claro */
+  --tm-white: #ffffff;            /* branco */
+}
+
+/* RESET GLOBAL */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  list-style: none;
+}
+
+html, body {
+  min-height: 100%;
+  background-color: var(--tm-white);
+}
+
+body {
+  font-family: "Montserrat", Arial, sans-serif;
+}
+
+a { 
+   color: currentColor;
+   text-decoration: none;
+}
+
+/* HEADER GERAL */
+.tm-header {
+  width: 100%;
+  position: relative;
+  height: 240px; /* 120 laranja + 120 cinza */
+}
+
+/* Faixa laranja superior */
+.tm-header-top {
+  position: relative;
+  background-color: var(--tm-primary);
+  height: 120px;
+  min-height: 120px;
+  display: flex;
+  align-items: center;     /* centraliza verticalmente */
+  justify-content: center; /* centraliza horizontalmente */
+}
+
+/* Faixa cinza inferior */
+.tm-header-bottom {
+  background-color: var(--tm-gray-light);
+  height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tm-nav ul {
+    width: 100%;
+    display: flex;
+    gap: 38px 46px;
+    align-items: center;
+    justify-content: center;
+    list-style: none;
+    margin-left: 0;
+    padding-left: 0;
+    margin-bottom: 0;
+    padding-left: 30px;
+    padding-right: 0;
+    flex-wrap: wrap;
+    line-height: 0;
+    max-height: 36px !important;
+}
+
+.tm-nav a {
+  text-decoration: none;
+  color: var(--tm-gray-dark);
+  font-family: "Montserrat", sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.tm-icon {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+}
+
+.tm-nav a:hover {
+  font-weight: 800;
+  color: var(--tm-gray-hover);
+}
+
+.tm-icon:hover {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+}
+
+/* Forma cinza inclinada que atravessa as duas faixas */
+
+.tm-header-shape {
+  width: 600px;
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  flex: 0 0 20%;
+  z-index: 100 !important;  /* MAIOR que tudo */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-height: 251px;
+  background-color: var(--tm-gray-dark);
+  clip-path: polygon(0 0, 76% 0, 58% 100%, 0% 100%);
+  order: 2;
+}
+
+/* Logo dentro do bloco escuro */
+.tm-logo {
+  position: absolute;
+  top: 50%;
+  left: 12%;
+  transform: translateY(-50%);
+  width: 320px;
+  height: auto;
+  z-index: 2;
+}
+
+/* Conteúdo da faixa (texto + botão) */
+.tm-header-top-content {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  gap: 70px; /* espaço entre o texto e o botão */
+  max-width: 1920px;
+  margin: 0 auto;
+  padding-left: 600px;       /* distância da forma cinza */
+}
+
+/* Texto da faixa */
+.tm-header-slogan {
+  text-align: center;
+  font-size: 20px;
+  text-transform: uppercase;
+  color: var(--tm-gray-secondary);
+  font-weight: 700;
+  margin: 0;
+  flex: 1;
+  white-space: wrap;
+}
+
+.tm-header-slogan span {
+  font-weight:bolder ;
+  color: var(--tm-gray-secondary);
+  background-color: var(--tm-primary);
+}
+
+/* Botão "Onde Comprar" */
+.tm-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 300px;
+  height: 60px;
+  background-color: var(--tm-gray-dark);
+  color: var(--tm-white);
+  font-family: "Montserrat", sans-serif;
+  font-weight: 700;
+  font-size: 20px;
+  text-decoration: none;
+
+  /* DUAS laterais diagonais, como no protótipo */
+  clip-path: polygon(14% 0, 100% 0, 86% 100%, 0% 100%);
+
+  transition: background 0.2s ease;
+}
+
+.tm-btn:hover {
+  background-color: var(--tm-gray-secondary);
+}
+
+
+/* ===============================
+  MENU HAMBURGUER
+================================ */
+
+.tm-logo-sanduiche {
+  position: relative;
+  top: 120px;
+  left: 100px;
+  width: 320px;
+  height: auto;
+  z-index: 2;
+}
+
+/* =========================================
+   BANNER PRINCIPAL / HERO SLIDER
+   ========================================= */
+.tm-hero {
+  width: 100%;
+  height: 433px;
+  margin: 0 auto;
+  background-color: var(--tm-gray-light);
+}
+
+.tm-slider {
+    display: block;
+    width: 100%;
+    padding-bottom: 20%;
+    height: 433px;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Cada slide */
+.tm-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+.tm-slide.active {
+  opacity: 1;
+}
+
+.tm-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Botões de navegação (setas) */
+.tm-slide-control {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  border: none;
+  background-color: rgba(60, 60, 59, 0.85); /* fundo cinza escuro translúcido */
+  color: var(--tm-white);
+  font-size: 28px;
+  width: 48px;
+  height: 48px;
+  border-radius: 8px; /* cantos arredondados */
+  cursor: pointer;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  transition: background-color 0.25s ease, transform 0.25s ease;
+  z-index: 5;
+}
+
+/* Efeitos de hover e clique */
+.tm-slide-control:hover {
+  background-color: rgba(234, 91, 11, 0.9); /* laranja FEND no hover */
+  transform: translateY(-50%) scale(1.08);
+}
+
+.tm-slide-control:active {
+  transform: translateY(-50%) scale(0.96);
+}
+
+
+/* Pontinhos de navegação */
+.tm-slider-dots {
+  display: none !important;
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 10px;
+}
+
+.tm-slider-dots button {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.5);
+  cursor: pointer;
+}
+
+.tm-slider-dots button.active {
+  background: var(--tm-primary); /* laranja da FEND */
+}
+
+/* Seção de texto independente abaixo do banner rotativo */
+.tm-text-section {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 80px 20px;
+  background-color: var(--tm-white); /* fundo branco para destacar o texto */
+}
+
+.tm-banner-title {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--tm-gray-dark); /* cor escura para destacar o texto */
+  line-height: 1.3;
+  max-width: 1000px; /* largura máxima para não esticar demais o texto */
+  margin: 0;
+}
+
+
+/* Seção de Cards com imagens */
+.tm-cards {
+  display: flex;
+  justify-content: center;
+  gap: 30px; /* Espaço entre os cards */
+  background-color: var(--tm-white); /* Cor de fundo para a seção */
+  flex-wrap: wrap; /* Faz com que os cards quebrem para a próxima linha em telas menores */
+  margin-top: 50px;
+}
+
+/* Card individual */
+.tm-card {
+  width: 420px; /* Tamanho maior para os cards */
+  height: 588px; /* Altura ajustada para maior visualização */
+  overflow: hidden;
+  border-radius: 35px; /* Cantos arredondados */
+  transition: transform 0.3s ease;
+  background-color: var(--tm-white); /* Fundo branco para o card */
+}
+
+.tm-card:hover {
+  transform: translateY(-10px); /* Eleva o card */
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2); /* Sombra mais forte ao passar o mouse */
+}
+
+.tm-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Ajusta a imagem sem distorcer */
+}
+
+
+/* =========================================
+   TÍTULO ACIMA DO CARROSSEL DE LANÇAMENTOS 
+   ======================================= */
+
+
+/* Título da seção de Lançamentos */
+.tm-launch-title {
+  text-align: center;
+  margin-top: 120px; /* Espaçamento superior para alinhar com o bloco acima */
+  margin-bottom: 30px; /* Espaçamento abaixo do título */
+  padding-left: 0px;  /* Espaçamento à esquerda */
+}
+
+.tm-launch-title h2 {
+  text-align: center;
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--tm-gray-secondary); /* Cor escura para destacar o título */
+  text-transform: uppercase; /* Deixa o título em maiúsculas */
+}
+
+/* ===================================================
+   FAIXA BRANCA - SEM CONTEÚDO - ENTRE FAIXAS CINZAS
+   ================================================ */
+
+/* Container de fundo branco, fora do carrossel */
+.tm-white-background {
+  background-color: var(--tm-white); /* Cor de fundo branca */
+  padding: 60px 0; /* Espaçamento superior e inferior */
+}
+
+
+/* ===============================================
+   INFOS GERAIS - ONDE COMPRAR E ENTRE EM CONTATO
+   ============================================= */
+
+/* Seção cinza abaixo do carrossel */
+.tm-infos-gerais {
+  background-color: var(--tm-gray-light);
+  padding: 40px;
+}
+
+/* Container para os cards de informações */
+.tm-infos-wrapper {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: center;  /* Centraliza os blocos */
+  gap: 40px;
+  flex-wrap: wrap; /* Quebra linha em telas pequenas */
+}
+
+/* Card de informação */
+.tm-info-card {
+  max-width: 420px;
+  text-align: center;
+  display: flex;
+  flex-direction: column; /* Coloca o texto e o botão em uma coluna */
+  align-items: center;  /* Alinha o conteúdo no centro */
+  height: 400px;  /* Altura fixa para o card */
+  padding: 20px;  /* Espaçamento interno */
+}
+
+/* Ícone de coluna ONDE COMPRAR */
+.tm-info-icon-onde-comprar {
+  width: 35px;
+  height: 35px;
+  margin: 0 auto 32px; /* Margem diferente pelo tamanho do icon ser menor - se igual, desalinha os botões*/
+  display: block;
+}
+
+/* Ícone da coluna ENTRE EM CONTATO */
+.tm-info-icon-contato {
+  width: 50px;
+  height: 50px;
+  margin: 0 auto 15px; /* Margem diferente pelo tamanho do icon maior - se igual, desalinha os botões*/
+  display: block;
+}
+
+
+/* Título do bloco */
+.tm-info-title {
+  font-size: 32px;
+  font-weight: 800;
+  color: var(--tm-gray-dark);
+  letter-spacing: 1px;
+  margin-bottom: 28px; /* Menos espaço entre o título e o texto */
+}
+
+/* Texto do bloco com altura fixa */
+.tm-info-text {
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.6;
+  color: var(--tm-gray-dark);
+  margin: 0 auto 25px;  /* Espaçamento entre o texto e o botão */
+  display: flex;
+  justify-content: center;
+  text-align: center;
+}
+
+/* Botão */
+
+.tm-info-card .tm-info-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 280px;
+  height: 60px;
+  background-color: var(--tm-gray-hover);
+  color: var(--tm-white);
+  font-weight: 700;
+  font-size: 24px;
+  text-decoration: none;
+  clip-path: polygon(14% 0, 100% 0, 86% 100%, 0% 100%);
+  transition: background 0.2s ease, transform 0.2s ease;
+ }
+
+/* Hover no botão */
+.tm-info-card .tm-info-btn:hover {
+  background-color: var(--tm-gray-hover);
+  transform: translateY(-2px);
+}
+
+
+/* ================================
+   FOOTER/RODAPÉ
+   ================================ */
+
+
+/* Container geral do rodapé */
+.tm-footer {
+  position: relative;
+  width: 100%;
+  height: 230px;
+  padding: 10px;
+  overflow: hidden;
+}
+
+/* Fundo cinza (base) */
+.tm-footer-gray {
+  background-color: var(--tm-gray-dark);
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+}
+
+.tm-footer-orange {
+    background-color: var(--tm-primary);
+    width: 660px;
+    height: 77%;
+    position: absolute;
+    top: 10px;
+    right: 0;
+    clip-path: polygon(180px 0, 100% 0, 100% 100%, 0 100%);
+    z-index: 2;
+}
+
+/* Barra inferior do footer */
+.tm-footer-bottom {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 30px;
+  background-color: var(--tm-white); /* barra branca */
+  color: var(--tm-gray-dark); /* texto cinza escuro → FEND */
+  font-size: 12px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+}
+
+/* Conteúdo principal do footer (sobre as formas) */
+.tm-footer-content {
+  position: relative;
+  z-index: 5;  /* acima das formas */
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 100px 40px 60px;
+  display: flex;
+  align-items: flex-start;
+}
+
+/* Plural - Separa o mapa do site por COLUNAS */
+.tm-footer-columns {
+  display: flex;
+  gap: 80px;
+  flex-wrap: wrap;
+}
+
+/* Singular - Trata cada COLUNA */
+.tm-footer-column {
+  color: var(--tm-white);
+  min-width: 160px;
+}
+
+/* Cada coluna e seção tem um título */
+.tm-footer-section-title {
+  font-size: 16px;
+  font-weight: 600;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+/* Menus, de fato, abaixo dos títulos das seções */
+.tm-footer-link {
+  display: block;
+  text-decoration: none;
+  color: var(--tm-white);
+  font-size: 14px;
+  font-weight: 400;
+  margin-top: 10px;
+}
+
+/* Propriedade quando passa o mouse em cima dos menus */
+.tm-footer-link:hover {
+  color: var(--tm-primary);
+}
+
+
+/* ================================
+   LOGO + ÍCONES SOCIAIS (FOOTER)
+   ================================ */
+
+.tm-footer-orange-content {
+    position: absolute;
+    top: 50%;
+    right: 30px;
+    transform: translateY(-50%);
+    display: ruby;
+    flex-direction: column;
+    align-items: center;
+    gap: 28px;
+    z-index: 5;
+}
+
+.tm-footer-logo {
+  height: 88px;
+  width: auto;
+  display: block;
+}
+
+.tm-footer-logo-rodape {
+  height: 70px;
+  width: auto;
+  display: block;
+}
+
+.tm-footer-social {
+  display: inline-flex;
+  gap: 15px; 
+}
+
+.tm-social-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Ícones das redes sociais */
+.tm-social-icon {
+  width: 55px; 
+  height: auto;
+  display: block;
+  transition: transform 0.15s ease-out;
+}
+
+/* Hover suave nos ícones */
+.tm-social-link:hover .tm-social-icon {
+  transform: scale(1.08);
+}
+
+/* Faixa branca com direitos reservados */
+.tm-footer-bottom {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 30px;
+  background-color: var(--tm-white);
+  color: var(--tm-gray-dark);
+  font-size: 12px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+}
+
+/* ======================================================================================================================================================================================
+   PÁGINA INSTITUCIONAL
+   ==================================================================================================================================================================================== */
+
+  /* ================================
+   TEXTO INSTITUCIONAL - PARTE DE CIMA
+   ================================ */
+
+/* Bloco de texto institucional */
+.tm-institucional-primeiro-texto {
+  max-width: 1440px;        /* largura confortável para leitura */
+  margin: 80px auto;        /* centraliza e cria respiro */
+  margin-bottom: 40px;
+  padding: 0 30px;          /* evita texto colado nas bordas em telas menores */
+  font-size: 20px;          /* igual ao visual da referência */
+  line-height: 2.5;         /* excelente leitura */
+  color: var(--tm-gray-dark);
+  font-weight: 400;
+  text-align: justify;     /* 🔥 Justifica o texto */
+}
+
+/* ===========================================================================
+   CONTAINER CENTRALIZADO - DOIS BLOCOS - TEXTO (ESQUERDA) + IMAGEM (DIREITA)
+   ========================================================================== */
+
+/* Container das duas colunas */
+.tm-institucional-duas-colunas {
+  max-width: 1440px;
+  margin: 10px auto 10px;
+  padding: 0 40px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;   /* 👈 usa a imagem como referência de altura */
+  gap: 40px;
+}
+
+
+/* BLOCO LARANJA COM TEXTO */
+.tm-institucional-bloco-laranja {
+  background-color: var(--tm-gray-secondary);
+  color: var(--tm-white);
+  padding: 80px 80px;        /* você pode ajustar esse padding */
+  flex: 0.8;                   /* largura normal, não mexe em width */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  max-height: 442px;         /* 👈 bloco laranja mais baixo */
+}
+
+
+/* Texto interno */
+.tm-institucional-bloco-laranja p {
+  font-size: 20px;
+  line-height: 3;
+  font-weight: 400;
+}
+
+.tm-institucional-bloco-laranja strong {
+  font-weight: 800;
+  color: var(--tm-white);
+}
+
+/* IMAGEM À DIREITA */
+.tm-institucional-imagem {
+  flex: 1.3;
+  min-width: 0;
+}
+
+.tm-institucional-imagem img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Quando a tela ficar pequena, as colunas quebram para uma coluna */
+
+@media (max-width: 900px) {
+  .tm-institucional-duas-colunas {
+    flex-direction: column;
+    gap: 40px;
+  }
+
+  .tm-institucional-bloco-laranja {
+    color: var(--tm-white);
+    padding: 40px 30px;
+  }
+}
+
+
+/* ===================================
+   TEXTO INSTITUCIONAL - PARTE DE BAIXO
+   ================================ */
+
+.tm-institucional-segundo-texto {
+  max-width: 1440px;        /* largura confortável para leitura */
+  margin: 80px auto;        /* centraliza e cria respiro */
+  margin-top: 40px;
+  padding: 0 40px;          /* evita texto colado nas bordas em telas menores */
+  font-size: 20px;          /* igual ao visual da referência */
+  line-height: 1.5;         /* excelente leitura */
+  color: var(--tm-gray-dark);
+  font-weight: 400;
+  text-align: justify;     /* 🔥 Justifica o texto */
+}
+
+
+/* ======================================================================================================================================================================================
+   PÁGINA LANÇAMENTOS
+   ==================================================================================================================================================================================== */
+
+
+/* ===================================
+   NOME DA PÁGINA = LANÇAMENTOS
+   ================================ */
+
+
+/* Estilizando a linha horizontal entre o header e o conteúdo */
+.horizontal-line {
+    border: 0;
+    position: relative;
+    transform: scaley(2.5);
+    z-index: 99990000 !important;
+    width: 100%;
+}
+
+
+ /* Centraliza o conteúdo da faixa title-section */
+.title-section {
+  display: flex; /* Usamos flexbox para a centralização */
+  justify-content: center; /* Centraliza horizontalmente */
+  align-items: center; /* Centraliza verticalmente */
+}
+
+.title-banner {
+  display: inline-block;
+  text-align: center; /* Centraliza o título verticalmente dentro da faixa */
+  background-color: var(--tm-gray-hover); /* Cor de fundo da faixa */
+  clip-path: polygon(8% 0, 100% 0, 92% 100%, 0% 100%); /* Formato da faixa com os triângulos */
+  width: fit-content; /* Largura da faixa */
+  font-weight: 900;
+  font-size: 11px;
+  color: var(--tm-white); /* Cor do texto */
+}
+
+.title-banner-h1 {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: var(--tm-gray-hover);
+    width: 100%;
+    height: auto;
+    font-weight: 700;
+    font-size: 20px;
+    color: var(--tm-white);
+    text-transform: uppercase;
+    padding: 20px 50px;
+    word-wrap: nowrap !important;
+}
+
+
+/* ================================================
+  SEÇÃO COMPLETA DE CONTEÚDO DA PÁGINA LANÇAMENTOS
+=================================================== */
+
+.lancamentos-info {
+  display: flex;
+  justify-content: center; /* Centraliza horizontalmente */
+  gap: 40px;               /* Espaço entre a imagem e o texto */
+  margin-top: 80px;        /* Espaço superior */
+  margin-bottom: 80px;     /* Espaço inferior, se necessário */
+  width: 100%;             /* Largura completa */
+  max-width: 1440px;       /* Largura máxima para o conteúdo */
+  margin-left: auto;       /* Margem esquerda automática */
+  margin-right: auto;      /* Margem direita automática */
+  padding: 0 20px;         /* Padding opcional para adicionar respiro lateral */
+  box-sizing: border-box;  /* Garante que padding e bordas sejam incluídos no tamanho */
+}
+
+
+/* ===================================
+  BANNER LATERAL
+====================================== */
+
+/* Imagem do produto LANÇAMENTOS */
+.lancamentos-image {
+  display: flex;
+  height: 900px;            /* Define a altura da seção para 100% da altura da tela */
+  padding-right: 80px;
+}
+
+/* ===================================
+  LISTA DE INFORMATIVOS
+  ====================================== */
+
+/* Estilo para os itens da lista de lançamentos */
+.lancamentos-text ul {
+  list-style-type: none; /* Remove as bolinhas de lista */
+  padding-left: 0; /* Remove o preenchimento à esquerda da lista */
+  margin-left: 0; /* Remove qualquer margem à esquerda */
+}
+
+/* Estilo para os itens de lançamentos */
+.lancamentos-text li {
+  margin-bottom: 20px; /* Espaçamento entre os itens */
+  border-bottom: 1px solid var(--tm-gray-light); /* Linha de separação entre os itens */
+  padding-bottom: 20px; /* Espaço inferior */
+}
+
+/* Estilo para a categoria do produto */
+.lancamentos-category {
+  font-size: 12px; /* Tamanho da fonte menor */
+  color: var(--tm-gray-hover); /* Cor de texto mais suave */
+  font-weight: 600; /* Negrito para destaque */
+  text-transform: uppercase; /* Letras maiúsculas */
+  margin-bottom: 5px; /* Espaço abaixo do antetítulo */
+}
+
+/* Título do produto */
+.lancamentos-title {
+  font-size: 22px; /* Tamanho do título */
+  font-weight: 700;
+  color: var(--tm-gray-dark); /* Cor escura */
+  margin: 0; /* Remove margens desnecessárias */
+}
+
+/* Link no título do produto */
+.lancamentos-title a {
+  text-decoration: none; /* Remove o sublinhado do link */
+  color: inherit; /* Herda a cor do título */
+  transition: color 0.3s ease, transform 0.3s ease, text-decoration 0.3s ease; /* Transições suaves */
+}
+
+.lancamentos-title a:hover {
+  color: var(--tm-primary-hover); /* Cor de hover */
+  font-weight: 700; /* Deixa o texto em negrito */
+  text-decoration: underline; /* Adiciona o sublinhado ao passar o mouse */
+  transform: scale(1.05); /* Leve aumento no tamanho do link */
+}
+
+/* Data de publicação */
+.lancamentos-date {
+  font-size: 12px; /* Fonte menor para a data */
+  color: var(--tm-gray-secondary); /* Cor cinza claro */
+  font-weight: 400; /* Fonte mais suave */
+  margin-top: 10px; /* Espaçamento entre os itens */
+  font-style: italic; /* Adiciona o estilo itálico */
+}
+
+
+/* ===================================
+  PAGINAÇÃO
+====================================== */
+
+/* Páginação */
+#pagination {
+  display: flex; /* Usar flexbox para os itens ficarem lado a lado */
+  justify-content: center; /* Centraliza a paginação */
+  margin-top: 30px; /* Espaço entre a lista de links e a paginação */
+  margin-bottom: 100px; /* Espaço entre a lista de links e a paginação */
+  flex-wrap: wrap; /* Faz com que a paginação quebre para a próxima linha, se necessário */
+  width: 100%; /* Garante que a paginação ocupe a largura inteira */
+}
+
+#pagination a {
+  margin: 0 10px;
+  text-decoration: none;
+  color: var(--tm-primary);
+  font-weight: 600;
+  padding: 15px 20px;
+  border: 1px solid var(--tm-primary);
+  border-radius: 5px;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+#pagination a:hover {
+  background-color: var(--tm-primary);
+  color: var(--tm-white);
+}
+
+/* Esconde os itens de links que não estão na página atual */
+.hidden {
+  display: none;
+}
+
+
+/* ======================================================================================================================================================================================
+   PÁGINA NOSSAS SEDES // ONDE COMPRAR?
+   ==================================================================================================================================================================================== */
+
+
+/* ===================================
+    TEXTO INTRODUTÓRIO
+====================================== */
+
+/* === Seção introdutória das sedes === */
+.sedes-intro {
+  width: 100%;
+  padding: 80px 20px 0px;  /* Respiro superior e inferior */
+  display: flex;
+  justify-content: center;  /* Centraliza o conteúdo */
+}
+
+/* === Container do texto centralizado === */
+.texto-sedes-intro {
+  max-width: 1100px;        /* Largura máxima para boa leitura */
+  text-align: justify;
+}
+
+/* === Parágrafos do texto introdutório === */
+.texto-sedes-intro p {
+  font-size: 1.20rem;       /* Aproximadamente 19px */
+  line-height: 2.25;        /* Espaçamento vertical confortável */
+  color: var(--tm-gray-secondary);
+  margin-bottom: 24px;      /* Espaço entre os parágrafos */
+}
+
+/* === Destaques em negrito === */
+.texto-sedes-intro strong {
+  font-weight: 700;         /* Negrito forte */
+  color: var(--tm-gray-secondary);
+}
+
+
+/* ===================================
+    TÍTULO "SITES E MARKETPLACES"
+====================================== */
+
+/* === Bloco principal da seção "Centros de Distribuição" === */
+.lojas-online {
+  width: 100%;
+  padding: 60px 20px 0px;   /* respiro acima do título e da linha */
+}
+
+/* === Container do título e da linha === */
+.links-lojas {
+  max-width: 1150px;   /* Limite de largura, mantendo tudo organizado */
+  margin: 0 auto;      /* Centraliza o conteúdo na página */
+  text-transform: uppercase;
+}
+
+/* === Estilo do título da seção === */
+.links-lojas h2 {
+  font-size: 1.20rem;
+  font-weight: 600;
+  color: var(--tm-gray-secondary);
+  margin-bottom: 30px; /* Espaço entre o título e a linha */
+  letter-spacing: 1px;
+  text-align: left;
+  text-transform: uppercase;
+}
+
+/* === Linha horizontal abaixo do título === */
+.linha-lojas-online {
+  width: 100%;
+  height: 1px;
+  background-color: var(--tm-gray-secondary);
+  opacity: 0.8;
+}
+
+/* ===================================
+    TÍTULO "NOSSAS LOJAS FÍSICAS"
+====================================== */
+
+/* === Bloco principal da seção "Centros de Distribuição" === */
+.lojas-fisicas {
+  width: 100%;
+}
+
+/* === Container do título e da linha === */
+.endereco-lojas {
+  max-width: 1200px;   /* Limite de largura, mantendo tudo organizado */
+  margin: 0 auto;      /* Centraliza o conteúdo na página */
+}
+
+/* === Estilo do título da seção === */
+.endereco-lojas h2 {
+  font-size: 1.20rem;
+  font-weight: 600;
+  color: var(--tm-gray-secondary);
+  margin-bottom: 30px; /* Espaço entre o título e a linha */
+  letter-spacing: 1px;
+  text-align: left;
+}
+
+/* === Linha horizontal abaixo do título === */
+.linha-lojas-fisicas {
+  width: 100%;
+  height: 1px;
+  background-color: var(--tm-gray-secondary);
+  opacity: 0.8;
+}
+
+
+/* ===================================
+  SOMENTE O BG - X AO FUNDO
+====================================== */
+
+
+/* === Container dos cards === */
+.cards-lojas {
+  position: relative;
+  max-width: 1150px;
+  margin: 0 auto;
+  min-height: 1150px;      /* garante espaço para o X aparecer */
+  z-index: 1;             /* garante que o conteúdo fique acima */
+}
+
+/* === Fundo em X === */
+.cards-lojas::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+
+  background-image: url("../images/sedes/bg-x-sedes.svg");
+  background-repeat: no-repeat;
+  background-size: contain;
+
+  background-position: left bottom;
+
+  z-index: -1;            /* atrás do conteúdo */
+  pointer-events: none;
+}
+
+/* =======================================
+    CARDS COM ENDEREÇOS DAS LOJAS FÍSICAS
+========================================== */
+
+
+/* === Grid interno dos cards === */
+.cards-grid {
+  display: flex;
+  flex-wrap: wrap;           /* permite quebrar linha */
+  justify-content: center;   /* centraliza os cards na linha */
+  gap: 50px;                 /* espaçamento entre os cards */
+  padding-top: 60px;
+  padding-bottom: 60px;
+}
+
+/* === Card individual (quadrado menor) === */
+.card-loja {
+  background-color: var(--tm-white);
+  border-radius: 12px;
+  padding: 36px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.05);
+  border: 1px solid var(--tm-gray-secondary);
+  width: 360px;              /* largura fixa → controla o tamanho */
+  flex: 0 0 0px;           /* garante que o card respeite essa largura */
+}
+
+/* === Título do card === */
+.card-loja h3 {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--tm-gray-secondary);
+  margin-bottom: 12px;
+}
+
+/* === Endereço e telefone (texto) === */
+.card-loja-endereco,
+.card-loja-telefone {
+  font-size: 0.9rem;
+  color: var(--tm-gray-secondary);
+  line-height: 2.3;
+
+  position: relative;     /* permite usar ::before para o ícone */
+  padding-left: 24px;     /* espaço para o ícone à esquerda */
+}
+
+.card-loja-atendimento {
+  font-size: 0.8rem;
+  color: var(--tm-gray-secondary);
+  line-height: 1.8;
+
+  position: relative;     /* permite usar ::before para o ícone */
+}
+
+/* === Ícone de localização antes do endereço === */
+.card-loja-endereco::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.5rem;
+
+  width: 14px;
+  height: 14px;
+
+  background-image: url("../images/sedes/onde_encontrar.svg"); /* ajuste o nome conforme seu arquivo */
+  background-repeat: no-repeat;
+  background-size: contain;
+}
+
+.card-loja-telefone {
+  font-weight: 600;
+}
+
+/* === Ícone de telefone antes do telefone === */
+.card-loja-telefone::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.6rem;
+
+  width: 13px;
+  height: 13px;
+
+  background-image: url("../images/sedes/telefone.svg"); /* ajuste o nome conforme seu arquivo */
+  background-repeat: no-repeat;
+  background-size: contain;
+}
+
+/* === Até 992px: cards um pouco mais largos, ainda 2–3 por linha conforme espaço === */
+@media (max-width: 992px) {
+  .card-loja {
+    width: 200px;
+    flex: 0 0 200px;
+  }
+}
+
+/* === Até 600px: um card por linha, sem quadrado forçado === */
+@media (max-width: 600px) {
+  .cards-grid {
+    justify-content: center;
+  }
+
+  .card-loja {
+    width: 100%;
+    max-width: 340px;       /* limita pra não ficar gigante */
+    flex: 0 0 100%;
+    aspect-ratio: auto;     /* deixa a altura se ajustar ao conteúdo */
+  }
+}
+
+/* ======================================================================================================================================================================================
+   PÁGINA DE PRODUTO // PDP
+   ==================================================================================================================================================================================== */
+
+
+.pdp-container {
+    width: 100%;
+    padding: 80px 80px;
+    padding-left: 80px;
+    display: block;
+    align-items: center;
+    justify-items: center;
+}
+
+/* ===================================
+    MÍDIAS DO PRODUTO - COLUNA ESQUERDA
+====================================== */
+
+.pdp-imagem-produto img {
+    max-width: 600px;
+    padding: 30px;
+    height: auto;
+    border-radius: 8px;
+}
+
+
+/* ============================
+   PDP – CARROSSEL DE IMAGENS
+   ============================ */
+
+.pdp-carrossel {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 860px;
+  width: 1280px;
+}
+
+/* Área visível do carrossel */
+.pdp-carrossel-janela {
+  overflow: hidden;
+  max-width: 600px;   /* mantém o tamanho da imagem principal */
+  width: 100%;
+}
+
+/* Faixa que desliza (imagens grandes) */
+.pdp-carrossel-lista {
+  display: flex;
+  transition: transform 0.2s ease-in-out; /* velocidade que você escolheu */
+}
+
+/* Cada imagem ocupa 100% da janela */
+.pdp-carrossel-imagem {
+  flex: 0 0 100%;
+  max-width: 600px;
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.pdp-carrossel-seta-esquerda,
+.pdp-miniaturas-seta-esquerda { 
+  left: 20px !important; 
+  right: 20px !important; 
+  position: absolute !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  background: var(--tm-primary) !important;
+  color: white !important;
+  border: none !important;
+  width: 70px !important;
+  height: 70px !important;
+  border-radius: 0% !important;
+  font-size: 20px !important;
+  cursor: pointer !important;
+  z-index: 10 !important;
+  transition: all 0.3s !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3) !important;
+}
+
+.pdp-carrossel-seta-direita,
+.pdp-miniaturas-seta-direita { 
+  right: 40px !important; 
+  position: absolute !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  background: var(--tm-primary) !important;
+  color: white !important;
+  border: none !important;
+  width: 70px !important;
+  height: 70px !important;
+  border-radius: 0% !important;
+  font-size: 20px !important;
+  cursor: pointer !important;
+  z-index: 10 !important;
+  transition: all 0.3s !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3) !important;
+}
+
+/* hover das setas */
+.pdp-carrossel-seta:hover {
+  background-color: var(--tm-primary);
+  color: var(--tm-white);
+  border: none;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+  transform: translateY(-50%) scale(1.05);
+  opacity: 1;
+}
+
+.pdp-texto-produto {
+  text-align: left;
+    padding-top: 0;
+    padding-left: 0;
+    padding-right: 0;
+    margin-top: 50px;  
+    padding: 0 20px;  
+}
+
+.pdp-texto-produto h1 {
+    font-size: 20px;
+    padding: 0 35px;
+    font-weight: bold;
+    color: var(--tm-gray-dark);
+    margin-bottom: 20px;
+}
+
+.pdp-codigo {
+    font-size: 1.4rem;
+    padding: 0 35px;
+    color: var(--tm-gray-secondary);
+    margin-bottom: 40px;
+}
+
+
+/* ============================
+   PDP – BOTÃO ONDE COMPRAR
+   ============================ */
+
+.pdp-botao-onde-comprar {
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    max-width: unset;
+    height: 60px;
+    margin-top: 50px;
+    text-decoration: none;
+    background-color: var(--tm-gray-secondary);
+    color: var(--tm-white);
+    font-weight: 600;
+    font-size: 24px;
+    clip-path: polygon(7% 0, 100% 0, 93% 100%, 0% 100%);
+    transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    padding-left: 30px;
+    padding-right: 30px;
+}
+
+/* Hover */
+.pdp-botao-onde-comprar:hover {
+  background-color: var(--tm-gray-secondary);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+  color: var(--tm-white);
+}
+
+
+/* ============================
+   MINIATURAS – CONTAINER FIXO
+=============================== */
+
+.pdp-miniaturas {
+  display: flex;
+  align-items: center;
+  justify-content: center;  /* Centraliza horizontalmente */
+  width: 100%;
+  max-width: 1280px;  /* Tamanho fixo da área das miniaturas */
+  overflow: hidden;
+  position: relative; /* Permite posicionar as setas dentro do container */
+  
+  /* CENTRALIZA + MANTÉM ESPAÇAMENTO INFERIOR */
+  margin: 80px auto 80px;
+}
+
+
+.pdp-miniaturas-janela {
+  width: 100%;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;  /* Centraliza as miniaturas dentro da janela */
+}
+
+.pdp-miniaturas-imagens {
+  display: flex;
+  gap: 30px;
+  transition: transform 0.25s ease;
+}
+
+/* ============================
+   MINIATURA INDIVIDUAL
+=============================== */
+
+.pdp-miniatura {
+  width: 120px;
+  height: 120px;
+  cursor: pointer;
+  border-radius: 8px;
+  transition: transform 0.3s ease, border 0.3s ease;
+}
+
+.pdp-miniatura:hover {
+  transform: scale(1.1);
+}
+
+.pdp-miniatura-ativa {
+  border: 3px solid var(--tm-primary-hover);
+}
+
+.pdp-miniatura img {
+  width: 100%;
+  height: 100%;
+  border-radius: 8px;
+}
+
+.pdp-miniaturas-seta:hover {
+  background-color: var(--tm-primary);
+  color: var(--tm-white);
+  border: none;
+  opacity: 1;
+  transform: scale(1.08);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+/* ===================================
+    TÍTULO "ESPECIFICAÇÕES"
+====================================== */
+
+/* === Bloco principal da seção "ESPECIFICAÇÕES" === */
+.pdp-titulo-spec {
+  width: 100%;
+  padding: 60px 20px 0px;   /* respiro acima do título e da linha */
+}
+
+/* === Container do título e da linha === */
+.pdp-titulo-especificacoes {
+  max-width: 1280px;   /* Limite de largura, mantendo tudo organizado */
+  margin: 0 auto;      /* Centraliza o conteúdo na página */
+}
+
+/* === Estilo do título da seção === */
+.pdp-titulo-especificacoes h2 {
+  font-size: 1.20rem;
+  font-weight: 600;
+  color: var(--tm-gray-secondary);
+  margin-bottom: 30px; /* Espaço entre o título e a linha */
+  letter-spacing: 1px;
+  text-align: left;
+}
+
+/* === Linha horizontal abaixo do título === */
+.pdp-linha-titulo-especificacoes {
+  width: 100%;
+  height: 1px;
+  background-color: var(--tm-gray-secondary);
+  opacity: 0.8;
+}
+
+
+/* ===================================
+    PDP CONTEÚDO DA EMBALAGEM
+====================================== */
+
+.pdp-conteudo-embalagem {
+    max-width: 1280px;
+    width: 100%;
+    margin: 30px auto 0;      /* centraliza o bloco e dá respiro em cima */  
+    font-size: 0.95rem;
+    line-height: 2;
+    padding: 0 35px;
+    color: var(--tm-gray-secondary);
+    margin-top: 30px;
+}
+
+
+/* ===================================
+    VISUALIZADOR 360°
+====================================== */
+
+/* Bloco geral da área 360 da PDP */
+.pdp-360 {
+  width: 100%;
+  max-width: 480px;      /* ajuste conforme seu layout */
+  margin: 0 auto;
+}
+
+/* Container do viewer 360 */
+.pdp-360-viewer {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background: var(--tm-gray-hover);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow:
+    0 10px 30px rgba(0, 0, 0, .35),
+    inset 0 0 0 1px rgba(255, 255, 255, .04);
+  user-select: none;
+  touch-action: none;
+  cursor: grab;
+}
+
+/* Imagem de cada quadro */
+.pdp-360-frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transform-origin: center center;
+  will-change: transform;
+  image-rendering: auto;
+  pointer-events: none;
+  transition: transform 0.05s linear;
+}
+
+/* Texto de ajuda abaixo do viewer */
+.pdp-360-ajuda {
+  font-size: 0.85rem;
+  opacity: .8;
+  margin-top: .5rem;
+}
+
+/* Caso use <span class="kbd"> nas instruções */
+.pdp-360-ajuda .kbd {
+  background: #10131a;
+  border-radius: 6px;
+  padding: .1rem .35rem;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .06);
+}
+
+
+/* ===================================
+    TABELA "ESPECIFICAÇÕES"
+====================================== */
+
+.pdp-especificacoes {
+  max-width: 1280px;
+  width: 100%;
+  margin: 50px auto 50px;      /* centraliza o bloco e dá respiro em cima */
+}
+
+/* Grid em 2 colunas (desktop) */
+.pdp-especificacoes-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 60px;
+  row-gap: 4px;
+}
+
+/* Cada linha de especificação */
+.pdp-spec-item {
+  position: relative;
+  padding: 10px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 14px;
+  color: var(--tm-gray-dark);
+  z-index: 0;
+}
+
+/* Fundo cinza com pontas inclinadas */
+.pdp-spec-item::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--tm-gray-light); /* cor da primeira linha */
+  clip-path: polygon(4% 0, 100% 0, 96% 100%, 0 100%);
+  z-index: -1;
+}
+
+/* Linhas 2, 4, 6... (itens 3–4, 7–8, 11–12...) → branco */
+.pdp-spec-item:nth-child(4n + 3)::before,
+.pdp-spec-item:nth-child(4n + 4)::before {
+  background: var(--tm-white);
+}
+
+.pdp-spec-label {
+  font-weight: 600;
+}
+
+.pdp-spec-value {
+  text-align: right;
+}
+
+/* Responsivo: 1 coluna no mobile */
+@media (max-width: 768px) {
+  .pdp-especificacoes-grid {
+    grid-template-columns: 1fr;
+    column-gap: 0;
+  }
+
+  .pdp-spec-item {
+    padding-inline: 24px;
+  }
+}
+
+/* ===================================
+HEADER SELETOR
+===================================*/
+.category-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px 0;
+}
+
+/* TEXTO: CATEGORIA DE PRODUTOS */
+.category-left h3 {
+    margin-left: -54px;
+    margin-top: 120px;
+    color: var(--tm-gray-hover);
+    line-height: 1.2;
+    font-family: "Montserrat Black", Arial, sans-serif;
+    font-size: 25px;
+    font-weight: 900;
+}
+
+.category-left h2 {
+  margin-left: 20px;
+  color: var(--tm-gray-hover);
+  line-height: 1.2;
+  font-family: "Montserrat Black", Arial, sans-serif;
+  font-size: 20px;
+  font-weight: 900;
+}
+
+/* ORDERNAR */
+.category-right {
+  margin-right: 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+  color: var(--tm-gray-hover);
+  font-family: "Montserrat Black", Arial, sans-serif;
+  font-size: 15px;
+  font-weight: bold;
+}
+/* SELETOR */
+.category-right select {
+  padding: 8px 14px;
+  border: 1px solid var(--tm-gray-hover);
+  border-radius: 1dvh;
+  background: var(--tm-white);
+  font-size: 14px;
+  cursor: pointer;
+  outline: none;
+  font-family: "Montserrat Black", Arial, sans-serif;
+  font-size: 15px;
+  font-weight: bold;
+}
+/* hr */
+.category-divider {
+  border: none;
+  border-top: 2px solid var(--tm-gray-hover);
+  margin: 0;
+  width: 100%;
+  z-index: 1;
+}
+
+
+
+
+
+/*===================================
+LAYOUT GERAL DOS PRODUTOS
+===================================*/
+.catalog-page{
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 36px;
+  padding: 24px 16px;
+  align-items: flex-start;
+  box-sizing: border-box;
+  width: 100%;
+}
+
+.category-box{
+  display:flex;
+  flex-direction:column;
+  gap: 10px;
+  border: 1px dashed #999;
+  padding: 10px 12px;
+  width: fit-content;
+}
+
+.category-item{
+  display:flex;
+  align-items:center;
+  gap: 10px;
+  text-decoration:none;
+  color:var(--tm-gray-hover);
+  font-weight:600;
+  padding: 6px 4px;
+  border-radius: 6px;
+}
+
+.category-item .chev{ width:14px; text-align:center; }
+.category-item:hover{ background:#f3f3f3; }
+.category-item.active{ background:#eaeaea; }
+
+/* GRID de produtos: responsivo e compatível com cards de 250px */
+.catalog-grid{
+  display:grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 34px;
+}
+
+/* CARD (é um <a>) */
+.product-card{
+  border: 1px solid var(--tm-gray-hover);
+  border-radius: 18px;
+  padding: 16px 16px 14px 20px; /* mantém seu padding-left maior */
+  background:var(--tm-white);
+  display:grid;
+  flex-direction:column;
+  gap: 6px;
+  text-decoration: none;
+  color: inherit;
+
+  min-height: 310px;
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+
+.product-card:hover{
+  cursor:pointer;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0,0,0,.12);
+}
+
+.card-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  min-height: 30px;
+}
+
+.badge {
+    background: var(--tm-gray-hover);
+    color: var(--tm-white);
+    font-size: 20px;
+    font-weight: 700;
+    padding: 10px 15px;
+    border-radius: 16px;
+    line-height: 1;
+}
+
+.like-btn{
+  border:0;
+  padding:0;
+  cursor:pointer;
+  width: unset;
+  height: unset;
+  display:grid;
+  place-items:center;
+  background: transparent !important;
+  margin: 0;
+}
+
+.like-btn:hover{
+background-color: transparent;
+}
+
+.like-btn img{  
+  display:block; 
+  width:28px; 
+  height:28px;
+
+}
+
+.card-media{
+  margin: 16px 0 12px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  min-height: 165px;
+  border: 0 none;
+}
+
+.card-media img{
+  max-width: 100%;
+  max-height: 250px;
+  object-fit: contain;
+  display:block;
+}
+
+.card-title{
+  font-family: "Montserrat Black", Arial, sans-serif;
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  color:var(--tm-gray-hover);
+  line-height: 1.2;
+  border: none;
+  padding: 0px 0;
+  border-radius: 6px;
+  margin-bottom: 42px;
+}
+
+.category{
+  margin: 0 0 10px;
+  font-size: 16px;
+  line-height:1.2;
+  color: var(--tm-gray-hover);
+  padding-top: 14px;
+  font-family: "Montserrat SemiBold", Arial, sans-serif;
+  font-weight: 800;
+}
+
+.price1{
+  font-family: "Montserrat SemiBold", Arial, sans-serif;
+  margin: 0 0 0px;
+  font-size: 12px;
+  line-height: 1;
+  color: var(--tm-gray-hover);
+  padding-top: 12px;
+}
+
+.price2{
+  font-family: "Montserrat SemiBold", Arial, sans-serif;
+  margin: 0 0 10px;
+  font-size: 24px;
+  line-height: 1.2;
+  color: var(--tm-gray-hover);
+  font-weight: 800;
+}
+
+.payment{
+  margin: 0 0 0px;
+  font-size: 13px;
+  line-height: 1.2;
+  color: var(--tm-gray-hover);
+}
+
+.installments{
+  margin: 0 0 10px;
+  font-size: 13px;
+  line-height: 1.2;
+  color: var(--tm-gray-hover);
+  padding-top: 0; /* corrigido: antes estava "px" */
+}
+
+/* CTA "CONFIRA" (sempre visível) */
+.btn-watch{
+  display:block;
+  margin-top: auto;          /* empurra o CTA pro final do card */
+  padding: 10px 22px;
+  background: var(--tm-primary);
+  color:var(--tm-white);
+  font-weight:800;
+  font-size:16px;
+  border-radius:10px;
+  text-align:center;
+  text-transform:uppercase;
+  letter-spacing:.5px;
+  pointer-events:none; 
+}
+
+
+/* ===============================
+   NEWSLETTER FEND
+================================ */
+
+.tm-newsletter{
+  background:var(--tm-primary);
+  padding:26px 18px;
+  font-family: "Montserrat", Arial, sans-serif;
+  color:var(--tm-white);
+}
+
+.tm-newsletter__inner{
+  max-width:768px;
+  margin:0 auto;
+  display:block;
+  align-items:flex-start;
+  gap:38px;
+}
+
+/* TÍTULO */
+.tm-newsletter__title{
+  background:var(--tm-primary);
+  padding:26px 18px;
+  font-family: "Montserrat SemiBold", Arial, sans-serif;
+  font-size: 24px;
+  color: var(--tm-white);
+  text-align: center;
+}
+
+/* FORMULÁRIO */
+.tm-newsletter__form{
+  flex:1;
+  display:grid;
+  grid-template-columns: 1fr 1fr 240px;
+  column-gap:26px;
+  row-gap:16px;
+  align-items:end;
+}
+
+/* CAMPOS */
+.tm-field{
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  margin-top: 30px;
+}
+
+.tm-input{
+  height:44px;
+  border:0;
+  border-radius:10px;
+  padding:0 14px;
+  font-size:20px;
+  outline:none;
+  background:var(--tm-white);
+  color:var(--tm-gray-hover);
+  box-sizing:border-box;
+  margin-top: 0px;
+}
+
+/* BOTÃO */
+.tm-btn{
+  height:44px;
+  border:0;
+  border-radius:12px;
+  background:var(--tm-gray-hover);
+  color:var(--tm-white);
+  font-weight:700;
+  font-size: 20px;
+  letter-spacing:.5px;
+  cursor:pointer;
+  margin-top: 20px;
+  margin-bottom: 20px;
+}
+
+.tm-btn:hover{
+  filter:brightness(1.05);
+  background-color: var(--tm-gray-secondary);
+}
+
+.tm-btn:active{
+  transform:translateY(1px);
+}
+
+/* CONSENTIMENTO */
+.tm-consent{
+  grid-column: 1 / -1;
+  display:flex;
+  gap:14px;
+  align-items:center;
+  margin-top:2px;
+  margin-bottom: 20px;
+  font-size:16px;
+  line-height:1.2;
+  color: var(--tm-white);
+}
+
+.tm-check{
+  width:18px;
+  height:18px;
+  accent-color:var(--tm-gray-hover);
+}
+
+.tm-link{
+  color:var(--tm-white);
+  background-color: var(--tm-primary);
+  font-weight:800;
+  text-decoration:none;
+}
+
+.tm-link:hover{
+  text-decoration:underline;
+  color:var(--tm-white);
+    background-color: var(--tm-primary);
+
+}
+
+.product-card {
+  display: grid;
+  flex-direction: column;
+  height: auto;
+  min-height: 20px;
+}              
+.tm-launch-card a {
+  display: block;
+  width: 100%;
+  text-decoration: none;
+}
+.tm-product-button{
+  display: block;
+  margin-top: auto !important;
+  padding: 12px 22px;
+  background: var(--tm-gray-hover);
+  color: var(--tm-white);
+  font-weight: 800;
+  font-size: 16px;
+  border-radius: 10px;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: .5px;
+  text-decoration: none;
+  pointer-events: auto !important;
+  transition: all .3s ease;
+  box-shadow: 0 4px 12px rgba(112, 112, 112, 0.3);
+  width: 100%;
+}
+
+.tm-product-button:hover {
+  background: var(--tm-gray-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(112, 112, 112, 0.3);
+}
+
+.button {
+  background-color: var(--tm-gray-secondary);
+  color: var(--tm-white);
+  border: none;
+  padding: 0;
+  font-weight: 700;
+  font-size: 20px;
+  cursor: pointer;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  font-family: 'Montserrat', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 10px;
+}
+
+.tm-launch-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.tm-institucional-bloco-laranja {
+  background-color: var(--tm-gray-secondary);
+  color: var(--tm-white);
+  padding: 40px 40px;
+  flex: 0.8;
+  display: unset;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  max-height: unset;
+}
+
+@media (min-width: 1025px) {
+.tm-header {
+  position: relative;
+  display: flex;
+  flex-direction: column;  /* ← Vertical: top → bottom */
+  height: auto;
+}
+
+.tm-header-top {
+  flex: unset;                 /* ← Primeira metade da altura */
+  align-items: center;
+  padding-left: 40px;
+  margin-left: 0;
+  box-sizing: border-box;
+  z-index: 1;              /* ← Top POR TRÁS */
+  background: var(--tm-primary);
+  order: 1 !important;
+  margin-top: -5px;
+}
+.tm-header-bottom {
+    display: flex;
+    padding: clamp(0rem, 1vw, 0rem);
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    height: 128px;
+    box-sizing: border-box;
+    padding-left: 380px;
+    max-width: 100%;
+    order: 2 !important;
+    z-index: 2;
+    margin-left: 0;
+}
+
+.tm-nav__list--mobile {
+  display: none !important;
+}
+
+.tm-header-top-content {
+  display: flex;
+  flex-direction: row;       /* ← Horizontal: p | botão */
+  align-items: center;       /* ← Centraliza verticalmente ambos */
+  justify-content: center;   /* ← Centraliza horizontalmente o grupo */
+  height: 100%;
+  box-sizing: border-box;
+  padding-left: 410px;
+  max-width: 1500px;
+}
+
+/* logo menu hambuguer */
+.tm-logo-sanduiche {
+  display: none !important;
+}
+
+.tm-btn {
+  width: 227px;
+  height: 60px;
+  flex-shrink: 0;
+  margin-right: 25px;
+}
+
+.tm-logo {
+  position: absolute;
+  top: 120px;
+  left: 50px;
+  transform: translateY(-50%);
+  width: 320px;
+  height: auto;
+  z-index: 2;
+}
+
+.tm-footer-gray {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 200px;
+  background-color: var(--tm-gray-dark);
+  height: auto;
+}
+
+.tm-footer-content {
+  display: flex;
+  justify-content: center;     /* ← Garante conteúdo interno centralizado */
+  width: 100%;
+  max-width: unset;
+  margin-right: 550px;
+  padding: 0;
+}
+
+.tm-footer-columns {
+    display: flex;
+    gap: 2rem;
+    justify-content: left;
+    flex-wrap: wrap;
+    margin-left: 30px;
+}
+
+.title-section {
+  display: flex; /* Usamos flexbox para a centralização */
+  justify-content: center; /* Centraliza horizontalmente */
+  align-items: center; /* Centraliza verticalmente */
+  padding-left: 340px;
+}
+
+.title-section-center {
+  display: flex; /* Usamos flexbox para a centralização */
+  justify-content: center; /* Centraliza horizontalmente */
+  align-items: center; /* Centraliza verticalmente */
+  padding-left: 0px;
+}
+
+.title-section-home {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding-left: 0;
+}
+
+/* MAIN */
+main {
+  margin: 0 auto;
+  padding: 0;
+}
+
+/* DESKTOP - ORDEM: Faixa Laranja PRIMEIRO + Menu DEPOIS */
+@media (min-width: 481px) {
+  #header-container {
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* 1️⃣ FAIXA LARANJA PRIMEIRA (order: 1) */
+  .tm-header-top {
+    order: 1;
+  }
+
+  /* 2️⃣ MENU + LOGO (order: 2) */
+  .tm-header-bottom {
+    order: 2;
+    flex-direction: row;
+    align-items: center;
+  }
+
+  /* Hamburguer ESCONDIDO no desktop */
+  .tm-nav__hamburger {
+    display: none !important;
+  }
+}
+}
+
+.tm-hero, .tm-slider {
+  width: 99.2vw;
+}
+
+.tm-hero, .tm-slider {
+    width: 99.2vw;
+}
+
+.tm-slide img {
+    width: 100vw;
+    height: 250px;
+    display: block;
+}
+
+.endereco-lojas {
+  max-width: 1150px;
+  margin: 0 auto;
+}
+
+.lojas-fisicas {
+    width: 100%;
+    padding: 60px 20px 0px;
+}
+
+.cards-grid {
+    display: block;
+    justify-content: center;
+    padding-top: 20px;
+    padding-bottom: 0;
+    margin-bottom: 0;
+    gap: 0;
+}
+
+.card-online {
+    background-color: var(--tm-white);
+    border-radius: 12px;
+    padding: 36px;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.05);
+    border: 1px solid var(--tm-white);
+    width: 94%;
+    margin: 20px;
+}
+
+.card-online-link {
+    font-size: 0.9rem;
+    color: var(--tm-gray-secondary);
+    line-height: 2.3;
+    position: relative;
+    padding-left: 20px;
+    text-align: left;
+}
+
+.card-online h3 {
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: var(--tm-gray-secondary);
+    margin-bottom: 12px;
+    text-align: left;
+}
+
+.card-online-link::before {
+    content: "";
+    position: absolute;
+    left: -3px;
+    top: 0.5rem;
+    width: 14px;
+    height: 14px;
+    background-image: url("../images/sedes/click-2.svg");
+    background-repeat: no-repeat;
+    background-size: contain;
+}
+
+.card-loja {
+    background-color: var(--tm-white);
+    border-radius: 12px;
+    padding: 36px;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.05);
+    border: 1px solid var(--tm-gray-secondary);
+    width: 94%;
+    margin: 20px;
+}
+
+.tm-infos-gerais {
+    background-color: var(--tm-gray-light);
+    padding: 40px;
+    margin-top: 40px;
+}
+
+/* =======================================
+    CARDS COM LINKS LOJAS ONLINE
+========================================== */
+
+
+/* === Card individual (quadrado menor) === */
+.card-online {
+  background-color: var(--tm-white);
+  border-radius: 12px;
+  padding: 36px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.05);
+
+  border: 1px solid var(--tm-gray-secondary);
+
+  width: 360px;              /* largura fixa → controla o tamanho */
+  flex: 0 0 0px;           /* garante que o card respeite essa largura */
+}
+
+.card-online:hover {
+  transition: transform 0.3s ease;
+  transform: scale(1.05);
+  border-color: var(--tm-primary-hover);
+}
+
+/* === Título do card === */
+.card-online h3 {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--tm-gray-secondary);
+  margin-bottom: 12px;
+}
+
+
+/* === Título do card === */
+.card-online a {
+  text-decoration: none;
+  color: var(--tm-gray-dark);
+  font-size: 20px;
+ }
+
+
+/* === Link da Loja Online === */
+.card-online-link {
+  font-size: 0.9rem;
+  color: var(--tm-gray-secondary);
+  line-height: 2.3;
+
+  position: relative;     /* permite usar ::before para o ícone */
+  padding-left: 24px;     /* espaço para o ícone à esquerda */
+}
+
+/* === Ícone de localização antes do endereço === */
+.card-online-link::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.5rem;
+  width: 14px;
+  height: 14px;
+  background-image: url("../images/sedes/click-2.svg"); /* ajuste o nome conforme seu arquivo */
+  background-repeat: no-repeat;
+  background-size: contain;
+}
+
+.card-online {
+    max-width: 100%;
+    width: 100%;
+    margin: 0 auto;
+    display: block;
+    box-sizing: border-box;
+    flex: 0;
+}
+
+.card-loja {
+    max-width: 100%;
+    width: 100%;
+    margin: 0 auto;
+    display: block;
+    box-sizing: border-box;
+}
+
+.lojas-online-cards {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    padding: 20px 0;
+}
+
+.lojas-fisicas-cards {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    padding: 20px 0;
+}
+
+.lojas-online-cards .cards-grid {
+    max-width: 90%;
+    width: 100%;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    box-sizing: border-box;
+}
+
+.lojas-fisicas-cards .cards-grid {
+    max-width: 90%;
+    width: 100%;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    box-sizing: border-box;
+}
+
+/* viewer */
+.pdp-360-viewer {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  background: var(--tm-gray-hover);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .35), inset 0 0 0 1px rgba(255, 255, 255, .04);
+  user-select: none;
+  touch-action: none;
+  cursor: grab;
+}
+
+/* ✅ CORRIGIDO: pointer-events AUTO */
+.pdp-360-frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transform-origin: center center;
+  will-change: transform;
+  image-rendering: auto;
+  pointer-events: auto;  /* ← MUDANÇA CRÍTICA */
+  transition: transform 0.05s linear;
+}
+
+/* NEWSLETTER /*
+/* Notificações */
+.tm-notification {
+  background: #10b981; /* verde sucesso */
+}
+.tm-notification--error {
+  background: #ef4444; /* vermelho erro */
+}
+.tm-notification--success {
+  background: #10b981;
+}
+
+.tm-newsletter__form {
+  max-width: 400px;
+  max-width: 100vw;
+  display: unset;
+}
+.tm-input:focus, .tm-check:focus {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
+}
+
+.tm-btn {
+  background:var(--tm-gray-hover);
+  border: none;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.tm-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: var(--tm-gray-secondary);
+}
+.tm-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+button[type="button"] {
+  background-color: var(--tm-gray-secondary);
+  color: var(--tm-white);
+  border: none;
+  padding: 0;
+  font-weight: 700;
+  font-size: 16px;
+  cursor: pointer;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  font-family: 'Montserrat', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 10px;
+}
+
+button[type="button"]:hover {
+  background-color:var(--tm-gray-secondary);
+  transform: translateY(-2px);
+  box-shadow: none;
+}
+
+button[type="button"]:active {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+
+
+
+
+@media (min-width: 1441px) {
+  main {
+  width: 1440px;
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+.category-divider {
+  border: none;
+  border-top: 2px solid var(--tm-gray-hover);
+  margin: 0;
+  min-width: 100%;
+}
+}
+
+@media (min-width: 1024px) {
+main {
+    width: 100%;
+    min-width: 1024px;
+    max-width: unset;
+    margin: 0 auto;
+}
+
+.tm-hero {
+  z-index: 1;
+}
+
+.nomes-lojas {
+  margin-left: 0px;
+  color: var(--tm-gray-hover);
+  line-height: 1.2;
+  font-family: "Montserrat Black", Arial, sans-serif;
+  font-size: 20px;
+  font-weight: 900;
+  font-style: bold;
+}
+
+.caracteristicas_prod {
+  margin-left: 0px;
+  margin-top: 10px;
+  color: var(--tm-gray-hover);
+  line-height: 1.2;
+  font-family: "Montserrat Black", Arial, sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.titulo-prod {
+  justify-items: center;
+}
+
+.tm-slide-control-left {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  border: none;
+  background-color: rgba(60, 60, 59, 0.85); /* fundo cinza escuro translúcido */
+  color: var(--tm-white);
+  font-size: 28px;
+  width: 48px;
+  height: 48px;
+  border-radius: 8px; /* cantos arredondados */
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.25s ease, transform 0.25s ease;
+  z-index: 5;
+  left: 20px;
+}
+
+.tm-slide-control-left:hover {
+  background-color: rgba(234, 91, 11, 0.9); /* laranja FEND no hover */
+  transform: translateY(-50%) scale(1.08);
+}
+
+.tm-slide-control-left:active {
+  transform: translateY(-50%) scale(0.96);
+}
+
+.tm-slide-control-right {
+  position: absolute;
+  top: 50%;
+  right: 20px;
+  transform: translateY(-50%);
+  border: none;
+  background-color: rgba(60, 60, 59, 0.85); /* fundo cinza escuro translúcido */
+  color: var(--tm-white);
+  font-size: 28px;
+  width: 48px;
+  height: 48px;
+  border-radius: 8px; /* cantos arredondados */
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.25s ease, transform 0.25s ease;
+  z-index: 5;
+}
+
+/* Efeitos de hover e clique */
+.tm-slide-control-right:hover {
+  background-color: rgba(234, 91, 11, 0.9); /* laranja FEND no hover */
+  transform: translateY(-50%) scale(1.08);
+}
+
+.tm-slide-control-right:active {
+  transform: translateY(-50%) scale(0.96);
+}
+
+/* Carrossel PDP FEND - 40% CENTRALIZADO */
+.carousel-container {
+    width: 40%;                    /* ✅ 40% SEMPRE */
+    max-width: 900px;
+    margin: 0 auto 40px;           /* ✅ CENTRALIZADO */
+    padding: 20px;
+    font-family: Arial, sans-serif;
+    box-sizing: border-box;
+}
+
+.carousel-main {
+    position: relative;
+    width: 100%;                   /* ✅ MESMA largura das miniaturas */
+    height: 0;
+    padding-bottom: 100%;          /* Quadrado perfeito */
+    margin: 0 auto 25px;           /* Espaço para miniaturas */
+    border-radius: 12px;
+    overflow: hidden;
+    background: #f5f5f5;
+}
+
+.main-image {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: opacity 0.3s ease;
+}
+
+.arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 50px;
+    height: 50px;
+    background: rgba(255, 255, 255, 0.388);
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+    z-index: 10;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+.arrow:hover {
+    background: var(--tm-primary-hover) !important;
+    color: white !important;
+    transform: translateY(-50%) scale(1.1);
+}
+
+.arrow-left { left: 15px; }
+.arrow-right { right: 15px; }
+
+.thumbnails-container {
+    width: 100%;                   /* ✅ MESMA largura da imagem principal */
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 0 0px;
+    box-sizing: border-box;
+}
+
+.thumbnail {
+    width: calc((100% - 75px) / 6);  /* 6 miniaturas perfeitas */
+    height: calc((100% - 75px) / 6);
+    min-width: 70px;
+    min-height: 70px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    cursor: pointer;
+    object-fit: cover;
+    transition: all 0.3s ease;
+    flex: 1;
+    padding: 0px;
+}
+
+.thumbnail:hover { 
+    transform: scale(1.05); 
+    box-shadow: 0 8px 25px rgba(0,0,0,0.2); 
+}
+
+.thumbnail.active {
+    border-color: var(--tm-gray-hover) !important;
+    box-shadow: 0 0 20px var(--tm-gray-hover);
+    transform: scale(1.08);
+}
+
+.pdp-sku { display: none; }
+
+/* MOBILE: 80% centralizado */
+@media (max-width: 767px) {
+    .carousel-container {
+        width: 80% !important;
+        padding: 15px;
+    }
+    
+    .carousel-main {
+        padding-bottom: 85%;
+        margin-bottom: 20px;
+    }
+    
+    .arrow {
+        width: 40px;
+        height: 40px;
+        font-size: 18px;
+    }
+    
+    .arrow-left { left: 10px; }
+    .arrow-right { right: 10px; }
+    
+    .thumbnail {
+        min-width: 50px !important;
+        min-height: 50px !important;
+    }
+}
+
+/* DESKTOP: 40% centralizado */
+@media (min-width: 768px) {
+    .carousel-container {
+        width: 40% !important;       /* ✅ 40% DESKTOP */
+    }
+}
+
+
+/* LANÇAMENTOS.JS */
+  .tm-carousel-container {
+    display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  min-height: 60vh; /* Altura mínima para centralizar verticalmente */
+  padding: 2rem 1rem;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0 auto;
+  }
+
+  .tm-launch-card {
+    background-color: var(--tm-white);
+    border-radius: 15px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+    text-align: left;
+    position: relative;
+    padding: 20px;
+    margin: 26px;
+    width: 400px !important;
+}
+
+.tm-label{
+  font-size:20px;
+  font-weight:700;
+  display: inline-block;
+  background-color: var(--tm-gray-hover);
+  color: var(--tm-white);
+  border-radius: 10px;
+  width: 100%;
+  padding: 15px 20px; 
+  width: fit-content;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+
+
+.tm-product-title {
+    font-size: 30px;
+    font-weight: 600;
+    color: var(--tm-gray-dark);
+    margin: 35px 0;
+    text-align: center !important;
+}
+
+.tm-lancamentos-header {
+  text-align: center;
+}
+
+.header-separator {
+  margin: 0 !important;
+}
+
+.tm-launch-card-img {
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+
+}
+
+}
+

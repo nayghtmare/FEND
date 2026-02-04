@@ -1,0 +1,20 @@
+{
+"lancamentos": [
+  {
+    "pasta": "produtos/lancamentos",
+    "arquivo": "pft012.html"
+  },
+  {
+    "pasta": "produtos/lancamentos",
+    "arquivo": "pft020.html"
+  },
+  {
+    "pasta": "produtos/lancamentos",
+    "arquivo": "pft012_cambio.html"
+  },
+  {
+    "pasta": "produtos/lancamentos",
+    "arquivo": "pft020_cambio.html"
+  }
+]
+}

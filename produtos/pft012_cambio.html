@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FEND - PFT 012 - Câmbio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles/style.css">
+  <link rel="stylesheet" media="(min-width: 769px) and (max-width: 1024px)" href="/styles/mobile/1024px.css">
+  <link rel="stylesheet" media="(min-width: 481px) and (max-width: 768px)" href="/styles/mobile/768px.css">
+  <link rel="stylesheet" media="(max-width: 480px)" href="/styles/mobile/480px.css">
+  <style>
+    /* screen reader */
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+    /* teclado */
+    .sr-only:focus {
+      position: static;
+      width: auto;
+      height: auto;
+      margin: 0;
+      clip: auto;
+      background: #fff;
+      color: #000;
+      padding: 0.5em;
+      border: 2px solid #007bff;
+      z-index: 1000;
+    }
+  </style>
+</head>
+
+<body>
+  <a href="#conteudo-principal" class="sr-only">Ir para conteúdo principal</a>
+  <h1 class="sr-only">Câmbio pft020 </h1>
+
+  <!-- Header -->
+  <div id="header-container"></div>
+  <hr class="horizontal-line">
+
+  <main id="conteudo-principal" class="titulo-prod">
+    <h2 class="pdp-texto-produto">Câmbio pft020 FEND</h2>
+
+    <!-- CARROSSEL NOVO (ProductCarousel) -->
+    <div class="carousel-container">
+      <div class="carousel-main">
+        <img class="main-image" src="" alt="Produto" id="mainImage">
+        <button class="arrow arrow-left" id="prevBtn">‹</button>
+        <button class="arrow arrow-right" id="nextBtn">›</button>
+      </div>
+      <div class="thumbnails-container" id="thumbnailsContainer"></div>
+    </div>
+
+    <!-- TEXTO PRODUTO -->
+    <div class="pdp-texto-produto">
+      <p class="pdp-descricao-codigo">Código: 93.06.012.015</p>
+      <p class="pdp-sku">1213216</p>
+      <p class="pdp-descricao">
+        Câmbio pft020 FEND.
+      </p>
+      <a href="" class="pdp-botao-onde-comprar">Onde comprar</a>
+    </div>
+
+    <!-- Título ESPECIFICAÇÕES -->
+    <section class="pdp-titulo-spec">
+      <div class="pdp-titulo-especificacoes">
+        <h3>CARACTERÍSTICAS DO PRODUTO</h3>
+        <div class="pdp-linha-titulo-especificacoes"></div>
+      </div>
+    </section>
+
+    <!-- TEXTO - Conteúdo da Embalagem -->
+    <section class="pdp-conteudo-embalagem">
+      <p class="caracteristicas_prod">Conteúdo da embalagem:</p>
+      <p class="pdp-descricao-prod">
+        1 câmbio.
+      </p>
+      <br>
+
+      <p class="caracteristicas_prod">Aplicações/dicas de uso:</p>
+      <p class="pdp-descricao-prod">
+        Mercedes, Ford e GM.
+      </p>
+      <br>
+
+      <p class="caracteristicas_prod">Destaques/diferenciais (características):</p>
+      <p class="pdp-descricao-prod">
+        Câmbio de aço carbono.
+      </p>
+    </section>
+
+    <!-- Título ESPECIFICAÇÕES -->
+    <section class="pdp-titulo-spec">
+      <div class="pdp-titulo-especificacoes">
+        <h4>ESPECIFICAÇÕES TÉCNICAS</h4>
+        <div class="pdp-linha-titulo-especificacoes"></div>
+      </div>
+    </section>
+
+    <section class="pdp-especificacoes">
+      <div class="pdp-especificacoes-grid">
+        <!-- Coluna 1 / Linha 1 -->
+        <div class="pdp-spec-item">
+          <span class="pdp-spec-label">Referência</span>
+          <span class="pdp-spec-value">9306012015</span>
+        </div>
+
+        <!-- Coluna 2 / Linha 1 -->
+        <div class="pdp-spec-item">
+          <span class="pdp-spec-label">Garantia - E (CDC)</span>
+          <span class="pdp-spec-value">Garantia legal: 90 dias</span>
+        </div>
+
+        <!-- Coluna 1 / Linha 2 -->
+        <div class="pdp-spec-item">
+          <span class="pdp-spec-label">Modelo</span>
+          <span class="pdp-spec-value">PFT 012</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="info-container"></div>
+  <div id="tm-newsletter"></div>
+  <div id="footer-container"></div>
+
+  <script type="module" src="/js/main.js"></script>
+</body>
+</html>

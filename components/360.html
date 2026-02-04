@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visualizador 360º - Vonder</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            background-color: #f4f4f4;
+            margin: 0;
+            overflow: hidden; 
+        }
+
+        .viewer-container {
+            width: 1000px; 
+            height: 1000px; 
+            
+            background-color: #fff;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            border-radius: 8px;
+            cursor: grab; 
+            position: relative;
+            overflow: hidden; 
+            
+            /* --- CORREÇÃO DO NOME DO ARQUIVO --- */
+            /* Impede seleção de texto e imagem em todos os navegadores */
+            user-select: none;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            
+            /* Impede o navegador de achar que é um link ou arquivo arrastável */
+            -webkit-user-drag: none;
+            user-drag: none;
+
+            /* Impede menu de contexto (botão direito) e toques longos no mobile */
+            -webkit-touch-callout: none; 
+        }
+
+        .viewer-container:active {
+            cursor: grabbing; 
+        }
+
+        .product-image {
+            width: 100%;
+            height: 100%;
+            
+            /* --- SEU ARQUIVO --- */
+            background-image: url('produto-360.webp'); 
+            
+            background-repeat: no-repeat;
+            background-position: 0px 0px; 
+            background-size: 6000px 6000px; 
+
+            transition: transform 0.1s ease-out;
+            transform-origin: center center;
+            
+            /* Reforço para não ser arrastável */
+            pointer-events: none; /* O mouse passa direto para o container pai */
+        }
+
+        .instruction {
+            margin-top: 20px;
+            color: #555;
+            font-size: 14px;
+            text-align: center;
+            line-height: 1.5;
+            
+            /* Impede seleção do texto de instrução também */
+            user-select: none;
+        }
+        
+        .instruction span {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="viewer-container" id="viewer">
+        <div class="product-image" id="productImage"></div>
+    </div>
+
+    <div class="instruction">
+        <span>Controles:</span>
+        Mouse: Arraste para girar<br>
+        Teclado: ⬅ ➡ (Girar) | ⬆ ⬇ (Zoom)
+    </div>
+
+    <script>
+        // --- CONFIGURAÇÕES ---
+        const totalFrames = 36; 
+        const frameSize = 1000; 
+        const columns = 6;      
+        const sensitivity = 20; 
+
+        // Zoom
+        let currentScale = 1;
+        const scaleStep = 0.1; 
+        const maxScale = 3.0;  
+        const minScale = 1.0;  
+
+        // Elementos
+        const viewer = document.getElementById('viewer');
+        const productImage = document.getElementById('productImage');
+
+        // Variáveis
+        let isDragging = false;
+        let startX = 0;
+        let currentFrame = 0;
+        let lastFrame = 0;
+
+        // --- CORREÇÃO JS CRÍTICA: IMPEDIR ARRASTE NATIVO ---
+        // Isso bloqueia o navegador de mostrar o "fantasma" do arquivo
+        viewer.ondragstart = function() { return false; };
+        viewer.ondrop = function() { return false; };
+        productImage.ondragstart = function() { return false; };
+
+
+        // --- RENDERIZAÇÃO ---
+        function renderFrame() {
+            if (currentFrame < 0) currentFrame = totalFrames - 1;
+            if (currentFrame >= totalFrames) currentFrame = 0;
+
+            const col = currentFrame % columns; 
+            const row = Math.floor(currentFrame / columns);
+
+            const posX = -(col * frameSize);
+            const posY = -(row * frameSize);
+            
+            productImage.style.backgroundPosition = `${posX}px ${posY}px`;
+            productImage.style.transform = `scale(${currentScale})`;
+        }
+
+        // --- TECLADO ---
+        window.addEventListener('keydown', (e) => {
+            if (e.key === "ArrowLeft") { currentFrame--; renderFrame(); }
+            if (e.key === "ArrowRight") { currentFrame++; renderFrame(); }
+            
+            if (e.key === "ArrowUp") {
+                e.preventDefault();
+                if (currentScale < maxScale) { currentScale += scaleStep; renderFrame(); }
+            }
+            if (e.key === "ArrowDown") {
+                e.preventDefault();
+                if (currentScale > minScale) { currentScale -= scaleStep; renderFrame(); }
+            }
+        });
+
+        // --- MOUSE ---
+        viewer.addEventListener('mousedown', (e) => {
+            isDragging = true;
+            startX = e.clientX;
+            lastFrame = currentFrame;
+            // Garante que o cursor mude imediatamente
+            viewer.style.cursor = 'grabbing';
+        });
+
+        window.addEventListener('mouseup', () => {
+            isDragging = false;
+            viewer.style.cursor = 'grab';
+        });
+
+        window.addEventListener('mousemove', (e) => {
+            if (!isDragging) return;
+            e.preventDefault(); // Impede seleção padrão
+            
+            const deltaX = e.clientX - startX;
+            const framesChanged = Math.floor(deltaX / sensitivity);
+            
+            let newFrameIndex = (lastFrame - framesChanged) % totalFrames;
+            if (newFrameIndex < 0) newFrameIndex += totalFrames;
+            
+            currentFrame = newFrameIndex;
+            renderFrame();
+        });
+
+        // --- MOBILE ---
+        viewer.addEventListener('touchstart', (e) => {
+            isDragging = true;
+            startX = e.touches[0].clientX;
+            lastFrame = currentFrame;
+        });
+
+        window.addEventListener('touchend', () => {
+            isDragging = false;
+        });
+
+        window.addEventListener('touchmove', (e) => {
+            if (!isDragging) return;
+            // e.preventDefault(); // Descomente se quiser impedir rolagem da página no celular
+            
+            const deltaX = e.touches[0].clientX - startX;
+            const framesChanged = Math.floor(deltaX / sensitivity);
+            
+            let newFrameIndex = (lastFrame - framesChanged) % totalFrames;
+            if (newFrameIndex < 0) newFrameIndex += totalFrames;
+            
+            currentFrame = newFrameIndex;
+            renderFrame();
+        });
+
+        renderFrame();
+
+    </script>
+</body>
+</html>

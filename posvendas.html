@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FEND - Saldos</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/style.css">
+  <link rel="stylesheet" media="(min-width: 769px) and (max-width: 1024px)" href="styles/mobile/1024px.css">
+  <link rel="stylesheet" media="(min-width: 481px) and (max-width: 768px)" href="styles/mobile/768px.css">
+  <link rel="stylesheet" media="(max-width: 480px)" href="styles/mobile/480px.css">
+<style>
+    /* screen reader */
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+    /* teclado */
+    .sr-only:focus {
+      position: static;
+      width: auto;
+      height: auto;
+      margin: 0;
+      clip: auto;
+      background: #fff;
+      color: #000;
+      padding: 0.5em;
+      border: 2px solid #007bff;
+      z-index: 1000;
+    }
+  </style>
+</head>
+
+<body>
+    <a href="#conteudo-principal" class="sr-only">Ir para conteúdo principal</a>
+    <h1 class="sr-only">Pós vendas</h1>
+
+    <!-- Header -->
+    <div id="header-container"></div>
+
+  <main id="conteudo-principal" class="titulo-prod">
+
+        <!-- TÍTULO -->
+    <section class="title-section">
+    <div class="title-banner">
+      <h2 class="title-banner-h1"></h2>
+    </div>
+  </section>
+  
+  <!-- Seção de Lançamentos -->
+  <section class="lancamentos-info">
+
+    <div class="lancamentos-text">
+      <ul id="links-list">
+        <!-- LANÇAMENTO 01 -->
+        <li>
+          <div class="lancamentos-category">NOME ASSISTENCIA TECNICA</div>
+          <span class="lancamentos-title">
+            <a href="link-para-pft-012.html" role="button">Endereço/site</a>
+          </span>
+          
+        </li>
+
+        <!-- LANÇAMENTO 02 -->
+        <li>
+          <div class="lancamentos-category">NOME ASSISTENCIA TECNICA</div>
+          <span class="lancamentos-title">
+            <a href="link-para-pft-020i.html" role="button">Endereço/site</a>
+          </a>
+          
+        </li>
+
+        <!-- LANÇAMENTO 03 -->
+        <li>
+          <div class="lancamentos-category">NOME ASSISTENCIA TECNICA</div>
+          <span class="lancamentos-title">
+            <a href="link-para-pft-012i.html" role="button">Endereço/site</a>
+          </a>
+          
+        </li>
+
+        <!-- LANÇAMENTO 04 -->
+        <li>
+          <div class="lancamentos-category">NOME ASSISTENCIA TECNICA</div>
+          <span class="lancamentos-title">
+            <a href="link-para-pft-020.html">Endereço/site</a>
+          </a>
+          
+        </li>
+
+        <!-- LANÇAMENTO 05 -->
+        <li>
+          <div class="lancamentos-category">Câmbio</div>
+          <span class="lancamentos-title">
+            <a href="link-para-cambio-12v-1-5ah.html">Endereço/site</a>
+          </a>
+          
+        </li>
+
+        <!-- LANÇAMENTO 06 -->
+        <li>
+          <div class="lancamentos-category">Câmbio</div>
+          <span class="lancamentos-title">
+            <a href="link-para-cambio-20v-1-5ah.html" role="button">Endereço/site</a>
+          </a>
+         
+        </li>
+      </ul>
+    </div>
+  </section>
+  </main>
+
+  <div id="info-container"></div>
+  <div id="tm-newsletter"></div>
+  <div id="footer-container"></div>
+
+  <script type="module" src="js/main.js"></script>
+
+</body>
+</html>

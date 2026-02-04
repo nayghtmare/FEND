@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>INFO - Ferramentas Gerais FEND</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/style.css">
+  <link rel="stylesheet" media="(min-width: 769px) and (max-width: 1024px)" href="styles/mobile/1024px.css">
+  <link rel="stylesheet" media="(min-width: 481px) and (max-width: 768px)" href="styles/mobile/768px.css">
+  <link rel="stylesheet" media="(max-width: 480px)" href="styles/mobile/480px.css">
+  <style>
+    /* screen reader */
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+    /* teclado */
+    .sr-only:focus {
+      position: static;
+      width: auto;
+      height: auto;
+      margin: 0;
+      clip: auto;
+      background: #fff;
+      color: #000;
+      padding: 0.5em;
+      border: 2px solid #007bff;
+      z-index: 1000;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- info.html - Componente reutilizável -->
+  <section class="tm-infos-gerais">
+    <div class="tm-infos-wrapper">
+      
+      <!-- Bloco 1 – ONDE COMPRAR -->
+      <div class="tm-info-card" id="onde-comprar">
+        <img src="images/infos/onde_encontrar.svg" alt="Ícone localização Ferramentas Gerais" class="tm-info-icon-onde-comprar">
+        <p class="tm-info-title">ONDE COMPRAR</p>
+        <p class="tm-info-text">
+          Os produtos e acessórios FEND estão
+          disponíveis em todas as lojas físicas
+          e também no site oficial da <br> Ferramentas Gerais.
+        </p>
+        <a href="#" class="tm-info-btn">Confira</a>
+      </div>
+
+      <!-- Bloco 2 – ENTRE EM CONTATO -->
+      <div class="tm-info-card">
+        <img src="images/infos/duvidas.svg" alt="Ícone Assistência Técnica FEND" class="tm-info-icon-contato">
+        <p class="tm-info-title">ENTRE EM CONTATO</p>
+        <p class="tm-info-text">
+        Dúvidas sobre os produtos FEND? <br> Entre em contato com a nossa <br> Assistência Técnica!<br><br>
+        </p>
+        <a href="#" class="tm-info-btn">Fale conosco</a>
+      </div>
+
+    </div>
+  </section>
+</body>
+</html>

@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>FEND - Produtos e Acessórios</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/style.css">
+  <link rel="stylesheet" media="(min-width: 769px) and (max-width: 1024px)" href="styles/mobile/1024px.css">
+  <link rel="stylesheet" media="(min-width: 481px) and (max-width: 768px)" href="styles/mobile/768px.css">
+  <link rel="stylesheet" media="(max-width: 480px)" href="styles/mobile/480px.css">
+<style>
+    /* screen reader */
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+    /* teclado */
+    .sr-only:focus {
+      position: static;
+      width: auto;
+      height: auto;
+      margin: 0;
+      clip: auto;
+      background: #fff;
+      color: #000;
+      padding: 0.5em;
+      border: 2px solid #007bff;
+      z-index: 1000;
+    }
+  </style>
+</head>
+
+<body>
+<a href="#conteudo-principal" class="sr-only">Ir para conteúdo principal</a>
+    <h1 class="sr-only">Produtos e acessórios</h1>
+  
+    <!-- Header -->
+  <div id="header-container" defer></div>
+  <hr class="horizontal-line">
+
+  <main id="conteudo-principal" class="titulo-prod">
+  <!-- TÍTULO -->
+    <section class="title-section">
+    <div class="title-banner">
+      <h2 class="title-banner-h1"></h2>
+    </div>
+  </section>
+
+    <div class="category-left">
+      <h3>Categoria de Produtos:</h3>
+    </div>
+
+  <!-- CATEGORIAS -->
+  <section class="catalog-page">
+    <aside class="catalog-aside">
+      <nav class="category-box" id="categoryMenu">
+        <!-- JS preenche -->
+      </nav>
+    </aside>
+
+    <div class="catalog-grid" id="productsGrid">
+      <!-- JS preenche -->
+    </div>
+  </section>
+
+  <!-- PRODUTOS -->
+  <script>
+    // ===============================
+    // PRODUTOS
+    // ===============================
+    const products = [
+      {
+        id: 1,
+        category: "Bancos",
+        title: 'Banco de couro PFT 012',
+        img: "images/produtos/pft012/1211967_mercado_3.jpg",
+        badge: "Lançamento"
+      },
+      {
+        id: 2,
+        category: "Bancos",
+        title: 'Banco de couro PFT 020',
+        img: "images/produtos/pft020/1211969_mercado_3.jpg",
+        badge: "Lançamento"
+      },
+            {
+        id: 3,
+        category: "Câmbios",
+        title: 'Câmbio PFT 012',
+        img: "images/produtos/pft012_cambio/1213216_principal.jpg",
+        badge: "Lançamento"
+      },
+            {
+        id: 4,
+        category: "Câmbios",
+        title: 'Câmbio PFT 020',
+        img: "images/produtos/pft020_cambio/1213219_principal.jpg",
+        badge: "Lançamento"
+      },
+
+
+    ];
+
+    // ===============================
+    // LINKS POR PRODUTO (ID)
+    // ===============================
+    const productLinks = {
+      1: "../produtos/pft012.html",
+      2: "../produtos/pft020.html",
+      3: "../produtos/pft012_cambio.html",
+      4: "../produtos/pft020_cambio.html",
+    };
+
+    // ===============================
+    // ELEMENTOS
+    // ===============================
+    const categoryMenu = document.getElementById("categoryMenu");
+    const productsGrid = document.getElementById("productsGrid");
+
+    // ===============================
+    // CATEGORIAS
+    // ===============================
+    function buildCategories(items) {
+      const counts = items.reduce((acc, p) => {
+        acc[p.category] = (acc[p.category] || 0) + 1;
+        return acc;
+      }, {});
+      return Object.keys(counts).sort().map(cat => ({ name: cat, count: counts[cat] }));
+    }
+
+    function renderCategoryMenu(categories, activeCategory) {
+      categoryMenu.innerHTML = "";
+      categoryMenu.appendChild(menuItem("Todos", products.length, activeCategory === null));
+
+      categories.forEach(cat => {
+        categoryMenu.appendChild(menuItem(cat.name, cat.count, cat.name === activeCategory));
+      });
+    }
+
+    function menuItem(name, count, isActive) {
+      const a = document.createElement("a");
+      a.href = "#";
+      a.className = "category-item" + (isActive ? " active" : "");
+      a.dataset.category = (name === "Todos") ? "" : name;
+      a.innerHTML = `<span class="label">${name} (${count})</span>`;
+
+      a.addEventListener("click", (e) => {
+        e.preventDefault();
+        applyFilter(a.dataset.category || null);
+      });
+
+      return a;
+    }
+
+    // ======================================
+    // PRODUTOS (cards clicáveis + CTA sempre)
+    // ======================================
+    function renderProducts(items) {
+      productsGrid.innerHTML = items.map(p => {
+        const href = productLinks[p.id] || "#";
+
+        return `
+          <a
+            href="${href}"
+            class="product-card"
+           
+            rel="noopener noreferrer"
+            aria-label="Ver produto: ${p.title}"
+          >
+            <div class="card-top">
+              ${p.badge ? `<span class="badge">${p.badge}</span>` : `<span></span>`}
+              
+              <!--
+               <button class="like-btn" type="button" alt="Curtir produto"
+                aria-label="Curtir"
+                data-product-like="true">
+                <img src="images/cards/heart.png">
+              </button>
+               -->
+            </div>
+
+            <div class="card-media">
+              <img src="${p.img}" alt="${p.title}">
+            </div>
+
+            <div class="card-title">${p.title}</div>
+
+            <!-- CTA SEMPRE (texto, não link) -->
+            <button class="button">CONFIRA</button>
+          </a>
+        `;
+      }).join("");
+
+      
+      console.log("Cards:", productsGrid.querySelectorAll(".product-card").length, "CTAs:", productsGrid.querySelectorAll(".btn-watch").length);
+    }
+
+    function applyFilter(category) {
+      const filtered = category ? products.filter(p => p.category === category) : products;
+      renderProducts(filtered);
+      renderCategoryMenu(buildCategories(products), category);
+    }
+
+    // INIT
+    (function init() {
+      renderCategoryMenu(buildCategories(products), null);
+      renderProducts(products);
+    })();
+  </script>
+  </main>
+
+  <div id="info-container"></div>
+  <div id="tm-newsletter"></div>
+  <div id="footer-container"></div>
+
+<script type="module" src="js/main.js"></script>
+
+  </body>
+</html>
